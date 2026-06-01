@@ -2,7 +2,6 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
 
--- Pane management
 config.keys = {
 	{
 		mods = "CMD",
@@ -19,6 +18,16 @@ config.keys = {
 		key = "\\",
 		action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }),
 	},
+	{
+		key = "Return",
+		mods = "ALT",
+		action = wezterm.action.DisableDefaultAssignment,
+	},
+	{
+		key = "F11",
+		mods = "NONE",
+		action = wezterm.action.DisableDefaultAssignment,
+	},
 }
 
 smart_splits.apply_to_config(config, {
@@ -29,12 +38,6 @@ smart_splits.apply_to_config(config, {
 		-- resize = "META", -- modifier to use for pane resize, e.g. META+h to resize to the left
 	},
 })
-
--- Unbinding
-config.keys = {
-	{ key = "Return", mods = "ALT", action = wezterm.action.DisableDefaultAssignment },
-	{ key = "F11", mods = "NONE", action = wezterm.action.DisableDefaultAssignment },
-}
 
 -- Aesthetics
 config.use_fancy_tab_bar = true

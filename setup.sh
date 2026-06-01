@@ -123,7 +123,7 @@ install_npm_globals() {
     echo_blue "Installing global npm packages..."
     export NVM_DIR="$HOME/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-    npm install -g typescript @mdx-js/mdx
+    npm install -g typescript @mdx-js/mdx tree-sitter
     echo_green "Global npm packages installed"
 }
 

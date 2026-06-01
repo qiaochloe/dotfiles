@@ -13,8 +13,8 @@ return {
         },
       },
       formatters_by_ft = {
-        ['markdown'] = { 'prettier', 'markdown-toc' },
-        ['markdown.mdx'] = { 'prettier', 'markdown-toc' },
+        ['markdown'] = { 'markdown-toc' },
+        ['markdown.mdx'] = { 'markdown-toc' },
       },
     },
   },

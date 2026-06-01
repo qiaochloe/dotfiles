@@ -30,6 +30,12 @@ smart_splits.apply_to_config(config, {
 	},
 })
 
+-- Unbinding
+config.keys = {
+	{ key = "Return", mods = "ALT", action = wezterm.action.DisableDefaultAssignment },
+	{ key = "F11", mods = "NONE", action = wezterm.action.DisableDefaultAssignment },
+}
+
 -- Aesthetics
 config.use_fancy_tab_bar = true
 config.window_decorations = "RESIZE"

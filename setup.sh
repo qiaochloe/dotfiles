@@ -135,6 +135,12 @@ post_install() {
         chsh -s "$(which zsh)"
     fi
 
+    # Install terminfo for Wezterm
+    tempfile=$(mktemp) \
+      && curl -fsSL -o "$tempfile" https://raw.githubusercontent.com/wezterm/wezterm/main/termwiz/data/wezterm.terminfo \
+      && tic -x -o ~/.terminfo "$tempfile" \
+      && rm "$tempfile"
+
     echo_green "Post-install complete"
 }
 

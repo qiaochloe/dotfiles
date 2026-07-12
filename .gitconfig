@@ -6,7 +6,7 @@
     plog = log --graph --pretty=format:'%C(red)%h%Creset -%C(green)%d%Creset %s %C(yellow)(%cr) %C(blue)[%an]%Creset' --abbrev-commit 
     f = fetch
     pu = pull
-    ps = push
+    p = push
     st = status
     co = commit
     com = commit -m
@@ -16,6 +16,10 @@
     d = diff
     a = add
     s = status
+    r = rebase
+    rc = rebase --continue
+    mt = mergetool
+    pf = push --force-with-lease
 
 [commit]
 	verbose = true

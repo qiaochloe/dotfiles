@@ -16,6 +16,7 @@ source $(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme
 alias c='clear'
 alias lazyvim="NVIM_APPNAME=lazyvim nvim"
 alias path='echo $PATH | tr -s ":" "\n"'
+alias g='git'
 
 # vim bindings for terminal
 bindkey -v

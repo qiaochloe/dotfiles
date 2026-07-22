@@ -63,18 +63,23 @@ return {
     },
     keys = {
       { '<leader>gb', function() Snacks.picker.git_branches() end, desc = 'Git branch' },
+      { '<leader>gB', function() Snacks.gitbrowse() end, desc = 'Git browse', mode = { 'n', 'v' } },
       { '<leader>gl', function() Snacks.picker.git_log() end, desc = 'Git log' },
       { '<leader>gL', function() Snacks.picker.git_log_line() end, desc = 'Git log line' },
       { '<leader>gs', function() Snacks.picker.git_status() end, desc = 'Git status' },
       { '<leader>gS', function() Snacks.picker.git_stash() end, desc = 'Git stash' },
-      { '<leader>gd', function() Snacks.picker.git_diff() end, desc = 'Git diff hunks' },
-      { '<leader>gf', function() Snacks.picker.git_log_file() end, desc = 'Git log file' },
-      { '<leader>gi', function() Snacks.picker.gh_issue() end, desc = 'GitHub issues (open)' },
-      { '<leader>gI', function() Snacks.picker.gh_issue { state = 'all' } end, desc = 'GitHub issues (all)' },
-      { '<leader>gp', function() Snacks.picker.gh_pr() end, desc = 'GitHub pull requests (open)' },
-      { '<leader>gP', function() Snacks.picker.gh_pr { state = 'all' } end, desc = 'GitHub pull requests (all)' },
-      { '<leader>gB', function() Snacks.gitbrowse() end, desc = 'Git browse', mode = { 'n', 'v' } },
       { '<leader>gg', function() Snacks.lazygit() end, desc = 'Lazygit' },
+    },
+  },
+
+  { -- Git diff viewer
+    'sindrets/diffview.nvim',
+    cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewFileHistory', 'DiffviewToggleFiles' },
+    opts = { enhanced_diff_hl = true },
+    keys = {
+      { '<leader>gv', '<cmd>DiffviewOpen<cr>', desc = 'Diffview open' },
+      { '<leader>gV', '<cmd>DiffviewClose<cr>', desc = 'Diffview close' },
+      { '<leader>gH', '<cmd>DiffviewFileHistory<cr>', desc = 'Diffview file history' },
     },
   },
 }

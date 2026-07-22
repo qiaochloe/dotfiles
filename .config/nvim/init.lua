@@ -16,7 +16,7 @@ vim.g.have_nerd_font = false -- No Nerd Font installed
 -- See `:help vim.o` and `:help option-list`
 
 vim.o.number = true -- Make line numbers default
-vim.o.relativenumber = false -- Don't use relative numbering
+vim.o.relativenumber = true -- Relative numbering
 vim.o.mouse = 'a' -- Enable mouse mode
 vim.o.showmode = false -- Don't show the mode
 
@@ -499,6 +499,12 @@ require('lazy').setup({
       formatters_by_ft = {
         lua = { 'stylua' },
         python = { 'isort', 'ruff' },
+        typescript = { 'prettier' },
+        typescriptreact = { 'prettier' },
+        css = { 'prettier' },
+        html = { 'prettier' },
+        json = { 'prettier' },
+        yaml = { 'prettier' },
       },
     },
   },
@@ -722,12 +728,12 @@ require('lazy').setup({
         desc = 'File explorer',
       },
       {
-        '<leader>ge',
+        '<leader>ug',
         function() require('neo-tree.command').execute { source = 'git_status', toggle = true } end,
         desc = 'Git explorer',
       },
       {
-        '<leader>be',
+        '<leader>ub',
         function() require('neo-tree.command').execute { source = 'buffers', toggle = true } end,
         desc = 'Buffer explorer',
       },
@@ -983,7 +989,7 @@ require('lazy').setup({
     },
   },
 
-  { -- AI
+  { -- Claude
     'coder/claudecode.nvim',
     opts = {},
     keys = {

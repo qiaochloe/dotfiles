@@ -50,6 +50,71 @@ return {
     },
   },
 
+  -- Markdown tables
+  {
+    'Myzel394/easytables.nvim',
+    cmd = { 'EasyTablesCreateNew', 'EasyTablesImportThisTable' },
+    keys = {
+      {
+        '<leader>mtn',
+        function()
+          local size = vim.fn.input 'Table size (e.g. 3x4 or 5): '
+          if size ~= '' then vim.cmd('EasyTablesCreateNew ' .. size) end
+        end,
+        desc = '[M]arkdown [T]able [N]ew',
+      },
+      {
+        '<leader>mte',
+        '<cmd>EasyTablesImportThisTable<cr>',
+        desc = '[M]arkdown [T]able [E]dit',
+      },
+    },
+    opts = {
+      set_mappings = function(buf)
+        local function map(mode, lhs, rhs)
+          vim.api.nvim_buf_set_keymap(buf, mode, lhs, rhs, {})
+        end
+
+        -- Move between cells
+        map('n', 'h', ':JumpLeft<CR>')
+        map('n', 'j', ':JumpDown<CR>')
+        map('n', 'k', ':JumpUp<CR>')
+        map('n', 'l', ':JumpRight<CR>')
+
+        -- Swap current cell with neighbor
+        map('n', 'H', ':SwapWithLeftCell<CR>')
+        map('n', 'J', ':SwapWithLowerCell<CR>')
+        map('n', 'K', ':SwapWithUpperCell<CR>')
+        map('n', 'L', ':SwapWithRightCell<CR>')
+
+        -- Swap columns / rows
+        map('n', '<C-h>', ':SwapWithLeftColumn<CR>')
+        map('n', '<C-j>', ':SwapWithLowerRow<CR>')
+        map('n', '<C-k>', ':SwapWithUpperRow<CR>')
+        map('n', '<C-l>', ':SwapWithRightColumn<CR>')
+
+        -- Next / previous cell
+        map('n', '<Tab>', ':JumpToNextCell<CR>')
+        map('n', '<S-Tab>', ':JumpToPreviousCell<CR>')
+
+        -- Insert / delete rows and columns
+        map('n', '<', ':InsertColumnLeft<CR>')
+        map('n', '>', ':InsertColumnRight<CR>')
+        map('n', 'O', ':InsertRowAbove<CR>')
+        map('n', 'o', ':InsertRowBelow<CR>')
+        map('n', 'dc', ':DeleteColumn<CR>')
+        map('n', 'dr', ':DeleteRow<CR>')
+
+        -- Toggle header
+        map('n', 'gh', ':ToggleHeader<CR>')
+
+        -- Save / quit
+        map('n', '<CR>', ':ExportTable<CR>')
+        map('n', 'q', ':q<CR>')
+      end,
+    },
+  },
+
   -- Markdown preview
   {
     'iamcco/markdown-preview.nvim',

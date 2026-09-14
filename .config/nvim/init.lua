@@ -978,14 +978,46 @@ require('lazy').setup({
   { -- Pasting
     'HakonHarnes/img-clip.nvim',
     event = 'VeryLazy',
-    opts = {
-      default = {
-        dir_path = '.',
-        relative_to_current_file = false,
-      },
-    },
+    opts = function()
+      local template = function(opts)
+        local path = opts.file_path:gsub('^public', '')
+        path = path:gsub('\\', '/')
+        path = path:gsub(' ', function(c)
+          return string.format('%%%02X', string.byte(c))
+        end)
+        return '![' .. opts.cursor .. '](' .. path .. ')'
+      end
+
+      return {
+        default = {
+          relative_to_current_file = false,
+          prompt_for_file_name = true,
+          dir_path = function()
+            return 'public/' .. vim.fn.expand '%:t:r'
+          end,
+          file_name = '%Y-%m-%d-%H-%M-%S',
+        },
+        filetypes = {
+          markdown = {
+            url_encode_path = false,
+            relative_template_path = false,
+            template = template,
+          },
+          mdx = {
+            url_encode_path = false,
+            relative_template_path = false,
+            template = template,
+          },
+          ['markdown.mdx'] = {
+            url_encode_path = false,
+            relative_template_path = false,
+            template = template,
+          },
+        },
+      }
+    end,
     keys = {
-      { '<leader>p', '<cmd>PasteImage<cr>', desc = 'Paste image from system clipboard' },
+      { '<leader>mp', '<cmd>PasteImage<cr>', desc = '[M]arkdown [P]aste image', ft = { 'markdown', 'mdx', 'markdown.mdx' } },
     },
   },
 

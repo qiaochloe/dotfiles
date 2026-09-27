@@ -83,11 +83,6 @@ return {
     event = { 'BufReadPost', 'BufNewFile', 'BufWritePre', 'FileType' },
   },
 
-  { -- Indent
-    'NMAC427/guess-indent.nvim',
-    opts = {},
-  },
-
   { -- Tabout parens, brackets, quotes, etc
     'abecodes/tabout.nvim',
     lazy = false,

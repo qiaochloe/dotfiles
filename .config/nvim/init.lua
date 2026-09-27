@@ -66,6 +66,13 @@ vim.o.confirm = true
 -- format comments with gq (q), don't break long lines (l)
 vim.o.formatoptions = 'croql'
 
+-- Default indentation: 4 spaces
+-- Filetype-specific overrides go in after/ftplugin/<filetype>.lua
+vim.o.expandtab = true
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
+
 -- Set fold
 vim.o.foldcolumn = '0' -- Disable fold gutter
 vim.o.foldlevel = 99
@@ -170,6 +177,9 @@ vim.diagnostic.config {
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Quickfix list' })
 vim.keymap.set('n', '<leader>cd', vim.diagnostic.open_float, { desc = 'Line diagnostics' })
 
+-- Don't write LSP trace/error logs to ~/.local/state/nvim/lsp.log
+vim.lsp.set_log_level 'off'
+
 -- Keybinds to make split navigation easier.
 -- See `:help wincmd` for a list of all window commands
 
@@ -242,6 +252,7 @@ require('lazy').setup({
         { '<leader>g', group = '[G]it', mode = { 'n', 'v' } },
         { '<leader>gh', group = '[H]unk', mode = { 'n', 'v' } },
         { '<leader>u', group = '[U]I', mode = { 'n', 'v' } },
+        { '<leader>m', group = '[M]arkdown', mode = { 'n' } },
         { '<leader>q', hidden = true },
       },
       plugins = {
@@ -685,7 +696,7 @@ require('lazy').setup({
     -- [[ Configure Treesitter ]]
     -- See `:help nvim-treesitter-intro`
     config = function()
-      local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+      local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'rust', 'vim', 'vimdoc' }
       require('nvim-treesitter').install(parsers)
       vim.api.nvim_create_autocmd('FileType', {
         callback = function(args)
@@ -982,9 +993,7 @@ require('lazy').setup({
       local template = function(opts)
         local path = opts.file_path:gsub('^public', '')
         path = path:gsub('\\', '/')
-        path = path:gsub(' ', function(c)
-          return string.format('%%%02X', string.byte(c))
-        end)
+        path = path:gsub(' ', function(c) return string.format('%%%02X', string.byte(c)) end)
         return '![' .. opts.cursor .. '](' .. path .. ')'
       end
 
@@ -992,9 +1001,7 @@ require('lazy').setup({
         default = {
           relative_to_current_file = false,
           prompt_for_file_name = true,
-          dir_path = function()
-            return 'public/' .. vim.fn.expand '%:t:r'
-          end,
+          dir_path = function() return 'public/' .. vim.fn.expand '%:t:r' end,
           file_name = '%Y-%m-%d-%H-%M-%S',
         },
         filetypes = {

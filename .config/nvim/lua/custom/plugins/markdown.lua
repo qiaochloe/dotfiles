@@ -71,9 +71,7 @@ return {
     },
     opts = {
       set_mappings = function(buf)
-        local function map(mode, lhs, rhs)
-          vim.api.nvim_buf_set_keymap(buf, mode, lhs, rhs, {})
-        end
+        local function map(mode, lhs, rhs) vim.api.nvim_buf_set_keymap(buf, mode, lhs, rhs, {}) end
 
         -- Move between cells
         map('n', 'h', ':JumpLeft<CR>')
@@ -133,6 +131,29 @@ return {
     },
     config = function() vim.cmd [[do FileType]] end,
   },
+
+  -- Markdown to PDF
+  {
+    'arminveres/md-pdf.nvim',
+    branch = 'main',
+    ft = { 'markdown', 'mdx', 'markdown.mdx' },
+    keys = {
+      {
+        '<leader>mf',
+        function() require('md-pdf').convert_md_to_pdf() end,
+        desc = '[M]arkdown to PD[F]',
+        ft = { 'markdown', 'mdx', 'markdown.mdx' },
+      },
+    },
+    opts = {
+      margins = '1in',
+      highlight = 'tango',
+      toc = false,
+      title_page = false,
+      pdf_engine = 'pdflatex',
+    },
+  },
+
   -- {
   --   "MeanderingProgrammer/render-markdown.nvim",
   --   opts = {

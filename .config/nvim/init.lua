@@ -383,7 +383,6 @@ require('lazy').setup({
         pyright = {},
         rust_analyzer = {},
         ts_ls = {},
-        stylua = {},
         mdx_analyzer = {},
 
         -- Special Lua Config, as recommended by neovim help docs
@@ -460,7 +459,7 @@ require('lazy').setup({
       -- Ensure the servers and tools above are installed
       -- To check the current status of installed tools and/or manually install other tools, you can run :Mason
       local ensure_installed = vim.tbl_keys(opts.servers or {})
-      vim.list_extend(ensure_installed, { 'isort', 'ruff' })
+      vim.list_extend(ensure_installed, { 'isort', 'ruff', 'stylua' })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
       for name, server in pairs(opts.servers or {}) do
@@ -572,7 +571,7 @@ require('lazy').setup({
         -- <c-k>: Toggle signature help
         --
         -- See :h blink-cmp-config-keymap for defining your own keymap
-        preset = 'default',
+        preset = 'super-tab',
 
         -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
         --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -588,10 +587,14 @@ require('lazy').setup({
         -- By default, you may press `<c-space>` to show the documentation.
         -- Optionally, set `auto_show = true` to show the documentation after a delay.
         documentation = { auto_show = false, auto_show_delay_ms = 500 },
+
+        -- Keep preselect (first item highlighted) but don't insert it into the
+        -- buffer just from moving the selection with <C-n>/<C-p>/<Up>/<Down>.
+        list = { selection = { preselect = true, auto_insert = false } },
       },
 
       sources = {
-        default = { 'lsp', 'path', 'snippets' },
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
       },
 
       snippets = { preset = 'luasnip' },
@@ -618,6 +621,23 @@ require('lazy').setup({
     config = function()
       require('monokai-pro').setup()
       vim.cmd.colorscheme 'monokai-pro'
+
+      -- The theme's default completion-menu colors are low contrast: the
+      -- selected row is gray-on-gray, and unselected rows (#939293 on
+      -- #403E41) sit below the WCAG AA minimum contrast ratio.
+      --
+      -- Selection is implemented via the native `cursorline` (see blink.cmp's
+      -- winhighlight: CursorLine:BlinkCmpMenuSelection). Setting `fg` there
+      -- overrides the foreground for the *entire* line, including the kind
+      -- icon, regardless of highlight priority -- that's a cursorline quirk,
+      -- not something blink.cmp's priority config can fix. So the selection
+      -- highlight only sets `bg`, and the label text gets its own explicit
+      -- white `fg` directly (applies whether selected or not), leaving the
+      -- kind-icon highlight groups (colored per item type) untouched.
+      vim.api.nvim_set_hl(0, 'BlinkCmpMenuSelection', { bg = '#6E6C6F' })
+      vim.api.nvim_set_hl(0, 'PmenuSel', { bg = '#6E6C6F' })
+      vim.api.nvim_set_hl(0, 'Pmenu', { bg = '#403E41', fg = '#FCFCFA' })
+      vim.api.nvim_set_hl(0, 'BlinkCmpLabel', { fg = '#FCFCFA' })
     end,
   },
 
@@ -712,9 +732,13 @@ require('lazy').setup({
 
           -- Enables treesitter based folds
           -- for more info on folds see `:help folds`
-          vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-          vim.wo.foldmethod = 'expr'
-          vim.wo.foldlevel = 99
+          -- Skip when the window is in diff mode (e.g. Diffview) so we don't
+          -- override its foldmethod=diff and cause redraw glitches
+          if not vim.wo.diff then
+            vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+            vim.wo.foldmethod = 'expr'
+            vim.wo.foldlevel = 99
+          end
 
           -- Enables treesitter based indentation
           vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -939,6 +963,16 @@ require('lazy').setup({
     lazy = false,
     config = function()
       local ss = require 'smart-splits'
+      -- In herdr, hand off to herdr panes at the edge of Neovim's splits.
+      -- herdr's smart-splits mod sends ctrl-h/j/k/l here when Neovim is focused.
+      if vim.env.HC_TERMINAL_SOCKET then
+        ss.setup {
+          multiplexer_integration = false,
+          at_edge = function(ctx)
+            vim.system { 'herdr-app', 'do', 'pane.go:' .. ctx.direction }
+          end,
+        }
+      end
       vim.keymap.set({ 'n', 't' }, '<C-h>', ss.move_cursor_left, { desc = 'Move cursor left' })
       vim.keymap.set({ 'n', 't' }, '<C-j>', ss.move_cursor_down, { desc = 'Move cursor down' })
       vim.keymap.set({ 'n', 't' }, '<C-k>', ss.move_cursor_up, { desc = 'Move cursor up' })
@@ -1024,7 +1058,7 @@ require('lazy').setup({
       }
     end,
     keys = {
-      { '<leader>mp', '<cmd>PasteImage<cr>', desc = '[M]arkdown [P]aste image', ft = { 'markdown', 'mdx', 'markdown.mdx' } },
+      { '<leader>mi', '<cmd>PasteImage<cr>', desc = '[M]arkdown paste [I]mage', ft = { 'markdown', 'mdx', 'markdown.mdx' } },
     },
   },
 

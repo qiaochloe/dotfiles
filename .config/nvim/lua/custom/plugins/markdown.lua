@@ -123,7 +123,7 @@ return {
     end,
     keys = {
       {
-        '<leader>cp',
+        '<leader>mp',
         ft = 'markdown',
         '<cmd>MarkdownPreviewToggle<cr>',
         desc = 'Markdown Preview',
@@ -151,6 +151,8 @@ return {
       toc = false,
       title_page = false,
       pdf_engine = 'pdflatex',
+      -- Cap image size to the page so large images don't overflow the PDF.
+      pandoc_user_args = { '--include-in-header=' .. vim.fn.stdpath 'config' .. '/assets/md-pdf-header.tex' },
     },
   },
 

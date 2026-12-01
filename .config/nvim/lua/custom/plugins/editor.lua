@@ -83,43 +83,6 @@ return {
     event = { 'BufReadPost', 'BufNewFile', 'BufWritePre', 'FileType' },
   },
 
-  { -- Tabout parens, brackets, quotes, etc
-    'abecodes/tabout.nvim',
-    lazy = false,
-    opt = true,
-    event = 'InsertCharPre',
-    priority = 1000,
-    config = function()
-      require('tabout').setup {
-        tabkey = '<Tab>',
-        backwards_tabkey = '', -- Disabled
-        act_as_tab = true, -- Shift content if tab out is not possible
-        act_as_shift_tab = false, -- Reverse shift content if tab out is not possible
-        default_tab = '<C-t>', -- Shift default action
-        default_shift_tab = '<C-d>', -- Reverse shift default action
-        enable_backwards = true,
-        completion = false, -- if the tabkey is used in a completion
-        tabouts = {
-          { open = "'", close = "'" },
-          { open = '"', close = '"' },
-          { open = '`', close = '`' },
-          { open = '(', close = ')' },
-          { open = '[', close = ']' },
-          { open = '{', close = '}' },
-        },
-        -- If the cursor is at the beginning of a filled element
-        -- it will rather tab out than shift the content
-        ignore_beginning = true,
-        exclude = {},
-      }
-    end,
-    dependencies = { -- These are optional
-      'nvim-treesitter/nvim-treesitter',
-      'L3MON4D3/LuaSnip',
-      'hrsh7th/nvim-cmp',
-    },
-  },
-
   { -- Automatic bullet points
     'bullets-vim/bullets.vim',
   },

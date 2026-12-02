@@ -973,6 +973,15 @@ require('lazy').setup({
           end,
         }
       end
+      -- herdr's smart-splits mod sends keys to this socket.
+      -- `hc keys` waits for 3 s of quiet after typing, so it lags.
+      if vim.env.HC_TERMINAL_ID then
+        local sock = '/tmp/nvim-herdr-' .. vim.env.USER .. '-' .. vim.env.HC_TERMINAL_ID .. '.sock'
+        if not pcall(vim.fn.serverstart, sock) then
+          os.remove(sock)
+          pcall(vim.fn.serverstart, sock)
+        end
+      end
       vim.keymap.set({ 'n', 't' }, '<C-h>', ss.move_cursor_left, { desc = 'Move cursor left' })
       vim.keymap.set({ 'n', 't' }, '<C-j>', ss.move_cursor_down, { desc = 'Move cursor down' })
       vim.keymap.set({ 'n', 't' }, '<C-k>', ss.move_cursor_up, { desc = 'Move cursor up' })
